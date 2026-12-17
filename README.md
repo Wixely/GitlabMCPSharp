@@ -31,6 +31,7 @@ Configure via `GitlabMCPSharp.json` or environment variables. Environment variab
 | `Gitlab:BlockedProjects` | `[]` | Deny-list of `group/project` |
 | `Gitlab:AllowedGroups` | `[]` | Allow-list of group full paths |
 | `Gitlab:EnableIssues` / `EnableMergeRequests` / `EnableRepository` / `EnablePipelines` / `EnableReleases` / `EnableGroups` / `EnableSnippets` | `true` | Per-feature tool toggles |
+| `Gitlab:EnableRunnerAdministration` | `false` | Allow runner-ID inspection and opt in to runner administration |
 | `Gitlab:AcceptInvalidCertificates` | `false` | Accept self-signed TLS certs (self-hosted only) |
 | `Server:Host` | `localhost` | Host to bind |
 | `Server:Port` | `5702` | HTTP port |
@@ -96,6 +97,16 @@ Logs land in `<install-dir>\logs\gitlabmcp-*.log`.
 ## Read-only mode
 
 Read-only is **on by default**. To enable write tools (e.g. `gl_create_issue`, `gl_trigger_pipeline`), set `Gitlab:ReadOnly=false`.
+
+## Runner and branch protection
+
+- `gl_list_project_runners` lists the runners available to a project, including inherited runners. It works in read-only mode. Pass the returned `next_page` as `page` to continue a paginated result.
+- `gl_get_runner` reads a runner's scope, protected-ref setting, tags, and project assignments when GitLab includes them. Instance and group runner eligibility follows the runner's scope and the project's runner settings.
+- `gl_protect_branch` creates a rule for an existing branch. Set the push and merge access levels explicitly to `0` (no one), `30` (Developer), or `40` (Maintainer). The rule disables force pushes. Use an API-scoped token with permission to manage project branch rules.
+- `gl_protect_runner` limits a runner to protected refs across its scope. Protect the release branches first so their jobs remain eligible for the runner.
+- `gl_unassign_project_runner` detaches a project runner from a named project. GitLab keeps the runner registered with its owner project.
+
+Runner tools require `Gitlab:EnablePipelines=true`. Inspecting a runner by ID, protecting it, and detaching it also require `Gitlab:EnableRunnerAdministration=true` and the [GitLab role and token scope required by the endpoint](https://docs.gitlab.com/api/runners/), including `manage_runner` where required. Runner-ID inspection and protection can cover several projects, so they require an instance without project or group filters. Project discovery and detachment honour project filters. All changes require `Gitlab:ReadOnly=false`, and branch protection requires `Gitlab:EnableRepository=true`.
 
 ## Project metadata
 

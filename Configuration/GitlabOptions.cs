@@ -55,6 +55,9 @@ public sealed class GitlabOptions
     /// <summary>If true, expose tools that touch GitLab CI/CD pipelines and jobs.</summary>
     public bool EnablePipelines { get; set; } = true;
 
+    /// <summary>Allow runner-ID lookups and runner administration. Default false.</summary>
+    public bool EnableRunnerAdministration { get; set; } = false;
+
     /// <summary>If true, expose tools that touch releases and tags.</summary>
     public bool EnableReleases { get; set; } = true;
 

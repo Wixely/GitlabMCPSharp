@@ -17,6 +17,7 @@
     "EnableMergeRequests": true,
     "EnableRepository": true,
     "EnablePipelines": true,
+    "EnableRunnerAdministration": false,
     "EnableReleases": true,
     "EnableGroups": true,
     "EnableSnippets": true,
