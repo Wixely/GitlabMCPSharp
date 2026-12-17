@@ -108,6 +108,7 @@ jobs:
         with:
           name: ${{ env.PACKAGE_BASENAME }}
           path: ${{ env.PACKAGE_BASENAME }}-${{ env.PACKAGE_VERSION }}.zip
+          retention-days: 1
           if-no-files-found: error
 
   docker:
